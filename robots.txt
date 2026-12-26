@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: https://sakubijak.com/sitemap.xml

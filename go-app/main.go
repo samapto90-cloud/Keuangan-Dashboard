@@ -20,6 +20,12 @@ import (
 //go:embed index.html
 var indexHTML []byte
 
+//go:embed assets/sipkeu.css
+var sipkeuCSS []byte
+
+//go:embed assets/sipkeu.js
+var sipkeuJS []byte
+
 //go:embed kop-disdik.png
 var kopDisdikPNG []byte
 
@@ -944,6 +950,7 @@ func main() {
 	mux := http.NewServeMux()
 	registerHealthReady(mux)
 
+	registerAgentReady(mux)
 	mux.HandleFunc("/", serveIndexHTML)
 	mountCahayaGame(mux)
 

@@ -518,7 +518,7 @@ func securityCSP() string {
 		// Portal SIPKEU (:443) boleh meng-embed game di :8888.
 		"frame-ancestors 'self' https://sakubijak.com https://www.sakubijak.com https://sakubijak.com:8888 https://www.sakubijak.com:8888",
 		"base-uri 'self'",
-		"form-action 'self'",
+		"form-action 'self' mailto:",
 		"object-src 'none'",
 	}, "; ")
 }
