@@ -104,6 +104,7 @@ func servePublicHTML(w http.ResponseWriter, r *http.Request, title, path, body s
 		return
 	}
 	if prefersMarkdown(r) {
+		setAgentLinkHeaders(w)
 		writeDiscovery(w, r, "text/markdown; charset=utf-8", publicMarkdown(title, path, body))
 		return
 	}
@@ -210,19 +211,16 @@ type mcpRequest struct {
 func serveMCP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Accept, MCP-Protocol-Version")
-	w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
 	if r.Method == http.MethodOptions {
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
 	if r.Method == http.MethodGet {
-		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"name":     mcpServerName,
-			"version":  mcpVersion,
-			"endpoint": mcpEndpoint,
-			"tools":    []string{"get_site_info", "list_public_pages", "get_contact"},
-		})
+		// Streamable HTTP uses GET only for an optional SSE stream.
+		// This server is request/response only, so GET must be 405.
+		w.Header().Set("Allow", "POST, OPTIONS")
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 	if r.Method != http.MethodPost {

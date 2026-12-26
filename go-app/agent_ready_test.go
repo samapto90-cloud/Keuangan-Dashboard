@@ -104,6 +104,20 @@ func TestMarkdownNegotiationAnd404(t *testing.T) {
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("expected 404, got %d", rec.Code)
 	}
+
+	req = httptest.NewRequest(http.MethodGet, "/tentang", nil)
+	req.Header.Set("Accept", "text/markdown")
+	rec = httptest.NewRecorder()
+	serveAboutPage(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("public markdown status %d", rec.Code)
+	}
+	if ct := rec.Header().Get("Content-Type"); !strings.Contains(ct, "text/markdown") {
+		t.Fatalf("public markdown content-type %q", ct)
+	}
+	if vary := rec.Header().Get("Vary"); !strings.Contains(vary, "Accept") {
+		t.Fatalf("public markdown missing Vary: Accept, got %q", vary)
+	}
 }
 
 func TestMCPTools(t *testing.T) {
@@ -121,5 +135,12 @@ func TestMCPTools(t *testing.T) {
 	}
 	if payload["result"] == nil {
 		t.Fatalf("missing result: %s", raw)
+	}
+
+	req = httptest.NewRequest(http.MethodGet, "/mcp", nil)
+	rec = httptest.NewRecorder()
+	serveMCP(rec, req)
+	if rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("GET /mcp status %d, want 405", rec.Code)
 	}
 }
