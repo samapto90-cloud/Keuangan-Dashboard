@@ -9,6 +9,15 @@ RewriteRule (^|/)\.(git|env|github|replit)(/|$) - [F,L]
 <Files "index.php">
   Require all granted
 </Files>
+<Files "robots.txt">
+  Require all granted
+</Files>
+<Files "sitemap.xml">
+  Require all granted
+</Files>
+<Files "llms.txt">
+  Require all granted
+</Files>
 
 # Jika file/folder statis ada, serve langsung
 RewriteCond %{REQUEST_FILENAME} -f [OR]

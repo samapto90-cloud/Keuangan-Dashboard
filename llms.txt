@@ -1,0 +1,27 @@
+# Sakubijak SIPKEU
+
+> Sakubijak adalah Sistem Informasi Penatausahaan Keuangan (SIPKEU) Dinas Pendidikan Kota Batam untuk Tahun Anggaran 2026. Portal ini dipakai operator resmi untuk mengelola transaksi, anggaran kas, dan gaji ASN. Data keuangan operasional tidak dibuka untuk publik.
+
+Base URL: https://sakubijak.com/
+
+Sakubijak diterbitkan oleh Keuangan Dinas Pendidikan Kota Batam. Halaman publik menjelaskan layanan, kontak, syarat penggunaan, dan kebijakan privasi. Modul SIPKEU sendiri memerlukan akun yang disetujui.
+
+## Halaman utama
+
+- [Beranda Sakubijak SIPKEU](https://sakubijak.com/): Portal modul penatausahaan keuangan Disdik Batam
+- [Tentang Sakubijak](https://sakubijak.com/tentang): Tujuan, pengelola, dan ruang lingkup sistem
+- [Kontak](https://sakubijak.com/kontak): Alamat, telepon, dan email resmi Disdik Batam
+- [Syarat penggunaan](https://sakubijak.com/syarat): Ketentuan akses untuk operator dan pengunjung
+- [Kebijakan privasi](https://sakubijak.com/privasi): Cara data akun dan data kerja diperlakukan
+
+## Untuk agen
+
+- [Versi Markdown beranda](https://sakubijak.com/index.md): Ringkasan beranda dalam Markdown
+- [Kartu server MCP](https://sakubijak.com/.well-known/mcp/server-card.json): Metadata server MCP publik
+- [Sitemap](https://sakubijak.com/sitemap.xml): Daftar URL publik
+
+## Kontak
+
+- Email: [disdik@batam.go.id](mailto:disdik@batam.go.id)
+- Telepon: [(0778) 322569](tel:+62778322569)
+- Situs instansi: [Dinas Pendidikan Kota Batam](https://disdik.batam.go.id/)
